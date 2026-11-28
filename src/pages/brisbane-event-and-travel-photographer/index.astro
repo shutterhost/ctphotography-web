@@ -1,0 +1,193 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout
+  title="About Craig Turnbull | Brisbane Photographer & Sony Advocate"
+  description="Craig Turnbull is a Brisbane-based photographer, Sony Digital Imaging Advocate and photography educator specialising in travel, street, events and workshops."
+>
+  <div class="page-hero" style="background-image: url('/images/hero/travel.jpg')">
+    <div class="container">
+      <p class="label-row">About</p>
+      <h1>About Craig</h1>
+    </div>
+  </div>
+
+  <section class="about-section container">
+    <div class="about-grid">
+      <div class="about-portrait">
+        <img
+          src="/images/about-craig.jpg"
+          alt="Craig Turnbull – Brisbane photographer and Sony Advocate"
+          width="800"
+          height="1000"
+          loading="eager"
+        />
+        <div class="partner-badges">
+          <img src="/images/logos/sony-scene-white.png" alt="Sony Scene partner" width="120" height="40" loading="lazy" />
+          <img src="/images/logos/advocate-white.png" alt="Sony Digital Imaging Advocate" width="120" height="40" loading="lazy" />
+        </div>
+      </div>
+
+      <div class="about-content">
+        <p class="label-row">Craig Turnbull · Brisbane</p>
+        <h2>Photographer, Educator<br />& Sony Advocate</h2>
+
+        <div class="bio">
+          <p>Craig Turnbull is a Brisbane-based photographer with a passion for travel, street photography and sharing what he knows. He has spent years photographing across Australia and internationally — Japan, Vietnam, Europe, New York — always chasing light, people and places that tell a story.</p>
+
+          <p>As a Sony Digital Imaging Advocate, Craig partners with Sony Australia to run seminars, workshops and education events for photographers at all levels. Whether it's a beginners' session in Brisbane, a long-exposure night shoot or a small-group overseas tour, Craig's workshops are hands-on, practical and built around helping you get the shots you've been imagining.</p>
+
+          <p>Craig is also the founder of <a href="https://shutterhost.com.au" target="_blank" rel="noopener noreferrer">ShutterHost</a> — a platform built specifically for photography educators and workshop leaders to manage bookings, events and their community.</p>
+
+          <p>Outside of photography, Craig is an advocate for the community he's built around the craft — the camera clubs, the Sony Scene events and the photographers he meets along the way who remind him why he started.</p>
+        </div>
+
+        <div class="about-actions">
+          <a href="/workshops/" class="btn">Photography Workshops</a>
+          <a href="/contacts-2/" class="btn btn--outline">Get in Touch</a>
+        </div>
+
+        <div class="social-links">
+          <a href="https://www.facebook.com/ctphotographyworkshops" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+            <i class="fa-brands fa-facebook-f"></i>
+          </a>
+          <a href="https://www.instagram.com/cturnbull_photography/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <i class="fa-brands fa-instagram"></i>
+          </a>
+          <a href="https://www.youtube.com/@CraigTurnbullPhotography" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+            <i class="fa-brands fa-youtube"></i>
+          </a>
+          <a href="https://www.threads.net/@cturnbull_photography" target="_blank" rel="noopener noreferrer" aria-label="Threads">
+            <i class="fa-brands fa-threads"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .about-section {
+    padding: 5rem 1rem;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .about-portrait {
+    position: sticky;
+    top: 6rem;
+  }
+
+  .about-portrait img {
+    width: 100%;
+    height: auto;
+    display: block;
+    aspect-ratio: 4/5;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  .partner-badges {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+    padding: 1.25rem 0 0;
+    opacity: 0.5;
+  }
+
+  .partner-badges img {
+    height: 28px;
+    width: auto;
+    object-fit: contain;
+    filter: invert(1);
+  }
+
+  .about-content .label-row {
+    margin-bottom: 0.75rem;
+  }
+
+  .about-content h2 {
+    font-size: clamp(1.6rem, 2.5vw, 2.4rem);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 2.5rem;
+  }
+
+  .bio p {
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.85;
+    margin-bottom: 1.25rem;
+  }
+
+  .bio a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .bio a:hover {
+    text-decoration: underline;
+  }
+
+  .about-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2.5rem;
+    flex-wrap: wrap;
+  }
+
+  .btn--outline {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.25);
+    color: white;
+  }
+
+  .btn--outline:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: transparent;
+  }
+
+  .social-links {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .social-links a {
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255,255,255,0.5);
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: color 0.2s, border-color 0.2s;
+  }
+
+  .social-links a:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  @media (max-width: 900px) {
+    .about-grid {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+
+    .about-portrait {
+      position: static;
+      max-width: 420px;
+    }
+  }
+</style>

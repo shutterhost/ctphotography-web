@@ -1,0 +1,95 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Gallery from '../../components/Gallery.astro';
+
+const W = 'https://ctphotography.com.au/wp-content/uploads';
+const jet = (p: string) => `https://i0.wp.com/ctphotography.com.au/wp-content/uploads/${p}?w=900&ssl=1`;
+
+const images = [
+  { thumb: jet('2024/11/4T3A1891-e1736207278671.jpg'), full: `${W}/2024/11/4T3A1891-e1736207278671.jpg`, alt: 'Brisbane Wedding Photography' },
+  { thumb: jet('2024/11/4T3A2065-e1736207214100.jpg'), full: `${W}/2024/11/4T3A2065-e1736207214100.jpg`, alt: 'Brisbane Wedding Photography' },
+  { thumb: jet('2024/11/4T3A2286-e1736207164113.jpg'), full: `${W}/2024/11/4T3A2286-e1736207164113.jpg`, alt: 'Brisbane Wedding Photography' },
+  { thumb: jet('2024/11/4T3A2367-e1736207128703.jpg'), full: `${W}/2024/11/4T3A2367-e1736207128703.jpg`, alt: 'Brisbane Wedding Photography' },
+  { thumb: jet('2024/11/4T3A3022-e1736207093197.jpg'), full: `${W}/2024/11/4T3A3022-e1736207093197.jpg`, alt: 'Brisbane Wedding Photography' },
+  { thumb: jet('2024/11/4T3A3179-e1736207049501.jpg'), full: `${W}/2024/11/4T3A3179-e1736207049501.jpg`, alt: 'Brisbane Wedding Photography' },
+  { thumb: jet('2024/11/4T3A3306-e1736207009459.jpg'), full: `${W}/2024/11/4T3A3306-e1736207009459.jpg`, alt: 'Brisbane Wedding Photography' },
+  { thumb: jet('2024/11/4T3A3376-e1736206964756.jpg'), full: `${W}/2024/11/4T3A3376-e1736206964756.jpg`, alt: 'Brisbane Wedding Photography' },
+  { thumb: jet('2024/11/4T3A3545-e1736206928551.jpg'), full: `${W}/2024/11/4T3A3545-e1736206928551.jpg`, alt: 'Brisbane Wedding Photography' },
+  { thumb: jet('2024/11/4T3A3617-e1736206890540.jpg'), full: `${W}/2024/11/4T3A3617-e1736206890540.jpg`, alt: 'Brisbane Wedding Photography' },
+  { thumb: jet('2024/11/4T3A5133-e1736206847551.jpg'), full: `${W}/2024/11/4T3A5133-e1736206847551.jpg`, alt: 'Brisbane Wedding Photography' },
+  { thumb: jet('2024/11/4T3A5256-e1736206798064.jpg'), full: `${W}/2024/11/4T3A5256-e1736206798064.jpg`, alt: 'Brisbane Wedding Photography' },
+];
+---
+
+<Layout
+  title="Brisbane Wedding Photography | Craig Turnbull"
+  description="Craig Turnbull captures Brisbane weddings with a natural, documentary approach – real moments, genuine emotion."
+  ogImage="/images/hero/wedding.jpg"
+>
+  <link slot="head" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox@3.3.0/dist/css/glightbox.min.css" />
+
+  <div class="page-hero" style="background-image: url('/images/hero/wedding.jpg')">
+    <div class="container">
+      <p class="label-row">Portfolio</p>
+      <h1>Wedding Photography</h1>
+    </div>
+  </div>
+
+  <section class="gallery-section">
+    <div class="container intro">
+      <p>Every wedding is a unique story. Craig's approach is natural and documentary — capturing the genuine emotion, the quiet moments between the grand ones, and the details that make your day yours.</p>
+    </div>
+    <Gallery images={images} />
+  </section>
+
+  <div class="container cta-section">
+    <div class="cta-inner">
+      <h2>Enquire About Your Wedding</h2>
+      <p>Looking for a photographer for your Brisbane wedding? Get in touch to check availability and discuss how Craig can capture your day.</p>
+      <a href="/contacts-2/" class="btn">Get in Touch</a>
+    </div>
+  </div>
+
+  <Fragment slot="scripts">
+    <script is:inline src="https://cdn.jsdelivr.net/npm/glightbox@3.3.0/dist/js/glightbox.min.js"></script>
+    <script is:inline>
+      GLightbox({ selector: '.glightbox', touchNavigation: true, loop: true });
+    </script>
+  </Fragment>
+</Layout>
+
+<style>
+  .gallery-section { padding: 0; }
+  .intro {
+    padding-top: 3rem;
+    padding-bottom: 2.5rem;
+    max-width: 720px;
+  }
+  .intro p {
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.8;
+  }
+
+  .cta-section {
+    padding: 5rem 1rem;
+    text-align: center;
+  }
+
+  .cta-inner {
+    max-width: 540px;
+    margin: 0 auto;
+  }
+
+  .cta-inner h2 {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+  }
+
+  .cta-inner p {
+    color: rgba(255,255,255,0.6);
+    font-size: 0.9rem;
+    line-height: 1.8;
+    margin-bottom: 2rem;
+  }
+</style>

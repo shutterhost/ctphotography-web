@@ -1,0 +1,219 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="footer-inner container">
+    <div class="footer-brand">
+      <a href="/" class="footer-logo">
+        <img src="/images/logos/ct-monogram.png" alt="Craig Turnbull Photography" width="48" height="48" />
+      </a>
+      <div class="footer-brand-text">
+        <p class="footer-name">Craig Turnbull</p>
+        <p class="footer-tagline">Photographer · Educator · Sony Digital Imaging Advocate</p>
+      </div>
+      <div class="footer-partners">
+        <img src="/images/logos/sony-scene-white.png" alt="Sony Scene" height="22" />
+        <img src="/images/logos/advocate-white.png" alt="Sony Digital Imaging Advocate" height="22" />
+      </div>
+    </div>
+
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h4 class="footer-col-label">Portfolio</h4>
+        <ul>
+          <li><a href="/travel-photography-with-craig-turnbull-brisbane/">Travel</a></li>
+          <li><a href="/street/">Street</a></li>
+          <li><a href="/cityscapes/">Cityscapes</a></li>
+          <li><a href="/commercial/">Commercial</a></li>
+          <li><a href="/brisbane-wedding-photography/">Wedding</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-col-label">About</h4>
+        <ul>
+          <li><a href="/brisbane-event-and-travel-photographer/">About Craig</a></li>
+          <li><a href="/gear-list/">My Gear</a></li>
+          <li><a href="/contacts-2/">Contact</a></li>
+          <li><a href="https://biohost.link/cturnbull" target="_blank" rel="noopener">Workshops</a></li>
+          <li><a href="https://shutterhost.com.au" target="_blank" rel="noopener">ShutterHost</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-col-label">Follow</h4>
+        <div class="social-links">
+          <a href="https://www.facebook.com/groups/544243233439930/" class="social-link" target="_blank" rel="noopener" aria-label="Facebook">
+            <i class="fab fa-facebook-f"></i>
+          </a>
+          <a href="https://instagram.com/cturnbull.photos" class="social-link" target="_blank" rel="noopener" aria-label="Instagram">
+            <i class="fab fa-instagram"></i>
+          </a>
+          <a href="https://www.youtube.com/@AlphaUsersandFriends" class="social-link" target="_blank" rel="noopener" aria-label="YouTube">
+            <i class="fab fa-youtube"></i>
+          </a>
+          <a href="https://www.threads.net/@cturnbull.photos" class="social-link" target="_blank" rel="noopener" aria-label="Threads">
+            <i class="fab fa-threads"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="container">
+      <p>&copy; Craig Turnbull {year}. All rights reserved.</p>
+      <p>Brisbane, Australia</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: #080808;
+    border-top: 1px solid rgba(255,255,255,0.07);
+    padding-top: 4rem;
+  }
+
+  .footer-inner {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 4rem;
+    padding-bottom: 3rem;
+  }
+
+  .footer-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .footer-logo img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    opacity: 0.9;
+  }
+
+  .footer-name {
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
+  }
+
+  .footer-tagline {
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    max-width: 280px;
+    line-height: 1.6;
+  }
+
+  .footer-partners {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    opacity: 0.45;
+    margin-top: 0.25rem;
+  }
+
+  .footer-partners img {
+    height: 20px;
+    object-fit: contain;
+  }
+
+  .footer-cols {
+    display: flex;
+    gap: 3.5rem;
+  }
+
+  .footer-col-label {
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+    margin-bottom: 1.25rem;
+  }
+
+  .footer-col ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .footer-col a {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.6);
+    transition: color 0.2s ease;
+  }
+
+  .footer-col a:hover { color: white; }
+
+  .social-links {
+    display: flex;
+    gap: 0.75rem;
+  }
+
+  .social-link {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 50%;
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.6);
+    transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+  }
+
+  .social-link:hover {
+    border-color: rgba(255,255,255,0.6);
+    color: white;
+    background: rgba(255,255,255,0.05);
+  }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.07);
+    padding: 1.25rem 0;
+  }
+
+  .footer-bottom .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-bottom p {
+    font-size: 0.7rem;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 0.05em;
+  }
+
+  @media (max-width: 900px) {
+    .footer-inner {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+
+    .footer-cols {
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .footer-bottom .container {
+      flex-direction: column;
+      gap: 0.4rem;
+      text-align: center;
+    }
+  }
+</style>

@@ -1,0 +1,83 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Gallery from '../../components/Gallery.astro';
+
+const W = 'https://ctphotography.com.au/wp-content/uploads';
+const jet = (p: string) => `https://i0.wp.com/ctphotography.com.au/wp-content/uploads/${p}?w=900&ssl=1`;
+
+const images = [
+  { thumb: jet('2024/03/AR504259.jpg'), full: `${W}/2024/03/AR504259.jpg`, alt: 'Commercial Photography Brisbane' },
+  { thumb: jet('2024/03/AR504328.jpg'), full: `${W}/2024/03/AR504328.jpg`, alt: 'Commercial Photography Brisbane' },
+  { thumb: jet('2024/03/AR504372.jpg'), full: `${W}/2024/03/AR504372.jpg`, alt: 'Event Photography Brisbane' },
+  { thumb: jet('2024/03/AR504392.jpg'), full: `${W}/2024/03/AR504392.jpg`, alt: 'Event Photography' },
+  { thumb: jet('2024/03/AR504432.jpg'), full: `${W}/2024/03/AR504432.jpg`, alt: 'Commercial Photography' },
+  { thumb: jet('2024/03/AR504455.jpg'), full: `${W}/2024/03/AR504455.jpg`, alt: 'Commercial Photography' },
+  { thumb: jet('2024/03/AR504491.jpg'), full: `${W}/2024/03/AR504491.jpg`, alt: 'Commercial Photography' },
+  { thumb: jet('2024/03/AR504531.jpg'), full: `${W}/2024/03/AR504531.jpg`, alt: 'Commercial Photography' },
+  { thumb: jet('2024/03/AR504545.jpg'), full: `${W}/2024/03/AR504545.jpg`, alt: 'Event Photography Brisbane' },
+  { thumb: jet('2024/03/AR504600.jpg'), full: `${W}/2024/03/AR504600.jpg`, alt: 'Commercial Photography' },
+  { thumb: jet('2024/03/AR504640.jpg'), full: `${W}/2024/03/AR504640.jpg`, alt: 'Commercial Photography' },
+  { thumb: jet('2024/03/AR504692.jpg'), full: `${W}/2024/03/AR504692.jpg`, alt: 'Commercial Photography' },
+  { thumb: jet('2024/03/AR504714.jpg'), full: `${W}/2024/03/AR504714.jpg`, alt: 'Commercial Photography' },
+  { thumb: jet('2024/03/AR504763.jpg'), full: `${W}/2024/03/AR504763.jpg`, alt: 'Commercial Photography' },
+  { thumb: jet('2024/03/AR504799.jpg'), full: `${W}/2024/03/AR504799.jpg`, alt: 'Commercial Photography' },
+  { thumb: jet('2024/03/AR504817.jpg'), full: `${W}/2024/03/AR504817.jpg`, alt: 'Commercial Photography' },
+  { thumb: jet('2024/03/AR504854.jpg'), full: `${W}/2024/03/AR504854.jpg`, alt: 'Commercial Photography' },
+  { thumb: jet('2024/03/AR504888.jpg'), full: `${W}/2024/03/AR504888.jpg`, alt: 'Commercial Photography' },
+  { thumb: jet('2024/01/CT300680.jpg'), full: `${W}/2024/01/CT300680.jpg`, alt: 'Event Photography Brisbane' },
+  { thumb: jet('2024/01/CT300684.jpg'), full: `${W}/2024/01/CT300684.jpg`, alt: 'Event Photography Brisbane' },
+  { thumb: jet('2024/01/CT300707.jpg'), full: `${W}/2024/01/CT300707.jpg`, alt: 'Commercial Photography' },
+  { thumb: jet('2024/01/CT300721.jpg'), full: `${W}/2024/01/CT300721.jpg`, alt: 'Commercial Photography' },
+  { thumb: jet('2024/01/CT300737.jpg'), full: `${W}/2024/01/CT300737.jpg`, alt: 'Commercial Photography' },
+  { thumb: jet('2024/01/CT300742.jpg'), full: `${W}/2024/01/CT300742.jpg`, alt: 'Commercial Photography' },
+  { thumb: jet('2024/01/CT300754.jpg'), full: `${W}/2024/01/CT300754.jpg`, alt: 'Commercial Photography' },
+  { thumb: jet('2024/01/CT300767.jpg'), full: `${W}/2024/01/CT300767.jpg`, alt: 'Commercial Photography' },
+  { thumb: jet('2024/01/CT300774.jpg'), full: `${W}/2024/01/CT300774.jpg`, alt: 'Commercial Photography' },
+  { thumb: jet('2024/01/CT300789.jpg'), full: `${W}/2024/01/CT300789.jpg`, alt: 'Commercial Photography' },
+  { thumb: jet('2024/01/CT300810.jpg'), full: `${W}/2024/01/CT300810.jpg`, alt: 'Commercial Photography' },
+  { thumb: jet('2024/01/CT300832.jpg'), full: `${W}/2024/01/CT300832.jpg`, alt: 'Commercial Photography' },
+];
+---
+
+<Layout
+  title="Commercial & Event Photography Brisbane | Craig Turnbull"
+  description="Brisbane commercial, corporate event and product photography by Craig Turnbull – professional imagery for your brand."
+  ogImage="/images/hero/events.jpg"
+>
+  <link slot="head" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox@3.3.0/dist/css/glightbox.min.css" />
+
+  <div class="page-hero" style="background-image: url('/images/hero/events.jpg')">
+    <div class="container">
+      <p class="label-row">Portfolio</p>
+      <h1>Commercial & Events</h1>
+    </div>
+  </div>
+
+  <section class="gallery-section">
+    <div class="container intro">
+      <p>Corporate events, product photography and commercial shoots across Brisbane. Craig works with businesses of all sizes to deliver professional imagery that communicates your brand and culture.</p>
+    </div>
+    <Gallery images={images} />
+  </section>
+
+  <Fragment slot="scripts">
+    <script is:inline src="https://cdn.jsdelivr.net/npm/glightbox@3.3.0/dist/js/glightbox.min.js"></script>
+    <script is:inline>
+      GLightbox({ selector: '.glightbox', touchNavigation: true, loop: true });
+    </script>
+  </Fragment>
+</Layout>
+
+<style>
+  .gallery-section { padding: 0; }
+  .intro {
+    padding-top: 3rem;
+    padding-bottom: 2.5rem;
+    max-width: 720px;
+  }
+  .intro p {
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.8;
+  }
+</style>

@@ -1,0 +1,458 @@
+---
+interface Props {
+  heroPage?: boolean;
+}
+const { heroPage = false } = Astro.props;
+
+const currentPath = Astro.url.pathname;
+
+const portfolioLinks = [
+  { label: 'Travel', href: '/travel-photography-with-craig-turnbull-brisbane/' },
+  { label: 'Street', href: '/street/' },
+  { label: 'Cityscapes', href: '/cityscapes/' },
+  { label: 'Commercial', href: '/commercial/' },
+  { label: 'Wedding', href: '/brisbane-wedding-photography/' },
+];
+
+const aboutLinks = [
+  { label: 'About Craig', href: '/brisbane-event-and-travel-photographer/' },
+  { label: 'My Gear', href: '/gear-list/' },
+  { label: 'Contact', href: '/contacts-2/' },
+];
+---
+
+<header class:list={['site-header', { 'hero-top': heroPage }]} id="site-header">
+  <a href="/" class="brand" aria-label="Craig Turnbull Photography home">
+    <img src="/images/logos/ct-monogram.png" alt="" class="brand-mark" width="36" height="36" />
+    <div class="brand-text">
+      <span class="brand-name">Craig Turnbull</span>
+      <span class="brand-sub">Photography</span>
+    </div>
+  </a>
+
+  <nav class="site-nav" aria-label="Main navigation">
+    <a href="/" class:list={['nav-link', { active: currentPath === '/' }]}>Home</a>
+
+    <div class="nav-item has-dropdown">
+      <span class="nav-link nav-parent">
+        Portfolio
+        <i class="fa-solid fa-chevron-down nav-caret"></i>
+      </span>
+      <div class="nav-dropdown">
+        {portfolioLinks.map(link => (
+          <a href={link.href} class:list={['dropdown-link', { active: currentPath === link.href }]}>
+            {link.label}
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <a href="https://biohost.link/cturnbull" class="nav-link" target="_blank" rel="noopener">
+      Workshops
+    </a>
+
+    <div class="nav-item has-dropdown">
+      <span class="nav-link nav-parent">
+        About
+        <i class="fa-solid fa-chevron-down nav-caret"></i>
+      </span>
+      <div class="nav-dropdown">
+        {aboutLinks.map(link => (
+          <a href={link.href} class:list={['dropdown-link', { active: currentPath === link.href }]}>
+            {link.label}
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <a href="https://shutterhost.com.au" class="nav-link nav-external" target="_blank" rel="noopener">
+      ShutterHost
+    </a>
+  </nav>
+
+  <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+</header>
+
+<div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <a href="/" class="mobile-link">Home</a>
+
+    <div class="mobile-group">
+      <button class="mobile-group-toggle" aria-expanded="false">
+        Portfolio <i class="fa-solid fa-chevron-down"></i>
+      </button>
+      <div class="mobile-sub">
+        {portfolioLinks.map(link => (
+          <a href={link.href} class="mobile-sublink">{link.label}</a>
+        ))}
+      </div>
+    </div>
+
+    <a href="https://biohost.link/cturnbull" class="mobile-link" target="_blank" rel="noopener">Workshops</a>
+
+    <div class="mobile-group">
+      <button class="mobile-group-toggle" aria-expanded="false">
+        About <i class="fa-solid fa-chevron-down"></i>
+      </button>
+      <div class="mobile-sub">
+        {aboutLinks.map(link => (
+          <a href={link.href} class="mobile-sublink">{link.label}</a>
+        ))}
+      </div>
+    </div>
+
+    <a href="https://shutterhost.com.au" class="mobile-link" target="_blank" rel="noopener">ShutterHost</a>
+  </nav>
+
+  <div class="mobile-footer">
+    <div class="mobile-partners">
+      <img src="/images/logos/sony-scene-white.png" alt="Sony Scene" height="20" />
+      <img src="/images/logos/advocate-white.png" alt="Sony Digital Imaging Advocate" height="20" />
+    </div>
+  </div>
+</div>
+
+<style>
+  .site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 2rem;
+    transition: background 0.4s ease, backdrop-filter 0.4s ease;
+    background: rgba(10,10,10,0.95);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .site-header.hero-top {
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .site-header.scrolled {
+    background: rgba(10,10,10,0.95);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  /* Brand */
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-shrink: 0;
+  }
+
+  .brand-mark {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+  }
+
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+  }
+
+  .brand-name {
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .brand-sub {
+    font-size: 0.6rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.55);
+  }
+
+  /* Desktop nav */
+  .site-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.1rem;
+  }
+
+  .nav-link, .nav-parent {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.5rem 0.9rem;
+    color: rgba(255,255,255,0.85);
+    transition: color 0.2s ease;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    white-space: nowrap;
+  }
+
+  .nav-link:hover, .nav-parent:hover,
+  .nav-link.active {
+    color: white;
+  }
+
+  .nav-external {
+    color: rgba(201,160,96,0.9);
+  }
+
+  .nav-external:hover {
+    color: var(--accent);
+  }
+
+  .nav-caret {
+    font-size: 0.5rem;
+    transition: transform 0.2s ease;
+  }
+
+  /* Dropdowns */
+  .nav-item {
+    position: relative;
+  }
+
+  .nav-dropdown {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: 50%;
+    transform: translateX(-50%) translateY(-6px);
+    min-width: 180px;
+    background: rgba(14,14,14,0.98);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255,255,255,0.08);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+    pointer-events: none;
+  }
+
+  .nav-item:hover .nav-dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+    pointer-events: all;
+  }
+
+  .nav-item:hover .nav-caret {
+    transform: rotate(180deg);
+  }
+
+  .dropdown-link {
+    display: block;
+    padding: 0.75rem 1.25rem;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.7);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    transition: color 0.2s ease, background 0.2s ease;
+  }
+
+  .dropdown-link:last-child { border-bottom: none; }
+
+  .dropdown-link:hover, .dropdown-link.active {
+    color: white;
+    background: rgba(255,255,255,0.05);
+  }
+
+  /* Hamburger */
+  .menu-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+  }
+
+  .menu-toggle span {
+    display: block;
+    width: 24px;
+    height: 1.5px;
+    background: white;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    transform-origin: center;
+  }
+
+  .menu-toggle.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+  .menu-toggle.open span:nth-child(2) { opacity: 0; }
+  .menu-toggle.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+  /* Mobile menu overlay */
+  .mobile-menu {
+    position: fixed;
+    inset: 0;
+    z-index: 998;
+    background: rgba(10,10,10,0.98);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6rem 2rem 3rem;
+    transform: translateX(100%);
+    transition: transform 0.4s var(--ease, cubic-bezier(0.4,0,0.2,1));
+    overflow-y: auto;
+  }
+
+  .mobile-menu.open {
+    transform: translateX(0);
+  }
+
+  .mobile-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .mobile-link {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    color: rgba(255,255,255,0.9);
+    transition: color 0.2s ease;
+  }
+
+  .mobile-link:hover { color: white; }
+
+  .mobile-group-toggle {
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: none;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    color: rgba(255,255,255,0.9);
+    font-family: var(--font);
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    padding: 0.75rem 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    transition: color 0.2s ease;
+  }
+
+  .mobile-group-toggle .fa-chevron-down {
+    font-size: 1rem;
+    transition: transform 0.3s ease;
+  }
+
+  .mobile-group-toggle.open .fa-chevron-down { transform: rotate(180deg); }
+
+  .mobile-sub {
+    display: none;
+    flex-direction: column;
+    padding-left: 1rem;
+  }
+
+  .mobile-sub.open { display: flex; }
+
+  .mobile-sublink {
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.6rem 0;
+    color: rgba(255,255,255,0.65);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    transition: color 0.2s ease;
+  }
+
+  .mobile-sublink:hover { color: white; }
+
+  .mobile-footer {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .mobile-partners {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    opacity: 0.6;
+  }
+
+  .mobile-partners img { height: 18px; object-fit: contain; }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .site-nav { display: none; }
+    .menu-toggle { display: flex; }
+  }
+
+  @media (max-width: 480px) {
+    .site-header { padding: 1rem 1.25rem; }
+    .brand-text { display: none; }
+  }
+</style>
+
+<script>
+  const header = document.getElementById('site-header') as HTMLElement;
+  const toggle = document.getElementById('menu-toggle') as HTMLButtonElement;
+  const mobileMenu = document.getElementById('mobile-menu') as HTMLElement;
+
+  // Header scroll behaviour (transparent only on hero pages)
+  if (header.classList.contains('hero-top')) {
+    const updateHeader = () => {
+      if (window.scrollY > 60) {
+        header.classList.remove('hero-top');
+        header.classList.add('scrolled');
+      } else {
+        header.classList.add('hero-top');
+        header.classList.remove('scrolled');
+      }
+    };
+    window.addEventListener('scroll', updateHeader, { passive: true });
+  }
+
+  // Mobile menu toggle
+  toggle?.addEventListener('click', () => {
+    const open = toggle.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', String(open));
+    mobileMenu.classList.toggle('open', open);
+    mobileMenu.setAttribute('aria-hidden', String(!open));
+    document.body.classList.toggle('menu-open', open);
+  });
+
+  // Mobile dropdowns
+  document.querySelectorAll('.mobile-group-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const isOpen = btn.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(isOpen));
+      const sub = btn.nextElementSibling as HTMLElement;
+      sub?.classList.toggle('open', isOpen);
+    });
+  });
+
+  // Close menu on link click
+  mobileMenu?.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      toggle.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+      mobileMenu.classList.remove('open');
+      mobileMenu.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('menu-open');
+    });
+  });
+</script>

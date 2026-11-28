@@ -1,0 +1,322 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout
+  title="Contact Craig Turnbull | Brisbane Photographer"
+  description="Get in touch with Craig Turnbull for wedding photography, commercial shoots, workshop enquiries or general questions."
+>
+  <div class="page-hero" style="background-image: url('/images/hero/workshops.jpg')">
+    <div class="container">
+      <p class="label-row">Get in Touch</p>
+      <h1>Contact</h1>
+    </div>
+  </div>
+
+  <section class="contact-section container">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h2>Let's talk photography</h2>
+        <p>Have a wedding, event or project in mind? Looking to book a workshop spot or enquire about a custom tour? Drop Craig a message and he'll get back to you as soon as possible.</p>
+
+        <ul class="contact-details">
+          <li>
+            <i class="fa-regular fa-map" aria-hidden="true"></i>
+            <span>Brisbane, Queensland, Australia</span>
+          </li>
+          <li>
+            <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+            <a href="https://www.instagram.com/cturnbull_photography/" target="_blank" rel="noopener noreferrer">@cturnbull_photography</a>
+          </li>
+          <li>
+            <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+            <a href="https://www.facebook.com/ctphotographyworkshops" target="_blank" rel="noopener noreferrer">ctphotographyworkshops</a>
+          </li>
+        </ul>
+
+        <div class="workshops-cta">
+          <p class="label-row">Workshops &amp; Tours</p>
+          <p>To book or enquire about upcoming workshops and photography tours, visit Craig's booking page.</p>
+          <a href="https://biohost.link/cturnbull" class="btn" target="_blank" rel="noopener noreferrer">
+            <i class="fa-solid fa-calendar-days" aria-hidden="true"></i>
+            View Workshops
+          </a>
+        </div>
+      </div>
+
+      <div class="contact-form-wrap">
+        <!-- Replace YOUR_FORM_ID with your Formspree form ID -->
+        <!-- Sign up free at https://formspree.io to get a form ID -->
+        <form
+          id="contact-form"
+          action="https://formspree.io/f/YOUR_FORM_ID"
+          method="POST"
+          novalidate
+        >
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" required placeholder="Your name" autocomplete="name" />
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" required placeholder="your@email.com" autocomplete="email" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="subject">Subject</label>
+            <select id="subject" name="subject">
+              <option value="">Select a topic…</option>
+              <option value="Wedding Photography">Wedding Photography</option>
+              <option value="Commercial / Events">Commercial / Events</option>
+              <option value="Workshop Enquiry">Workshop Enquiry</option>
+              <option value="Travel Tour">Travel Tour</option>
+              <option value="General Enquiry">General Enquiry</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="6" required placeholder="Tell me about your project or enquiry…"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn--full">
+            <i class="fa-regular fa-paper-plane" aria-hidden="true"></i>
+            Send Message
+          </button>
+
+          <p class="form-note">I'll get back to you within 1–2 business days.</p>
+        </form>
+
+        <div id="form-success" class="form-success" hidden>
+          <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+          <h3>Message sent!</h3>
+          <p>Thanks for reaching out. I'll be in touch soon.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Fragment slot="scripts">
+    <script is:inline>
+      (function() {
+        var form = document.getElementById('contact-form');
+        var success = document.getElementById('form-success');
+        if (!form || !success) return;
+
+        form.addEventListener('submit', function(e) {
+          var action = form.getAttribute('action');
+          if (!action || action.includes('YOUR_FORM_ID')) return; // allow default if not configured
+
+          e.preventDefault();
+          var data = new FormData(form);
+          fetch(action, {
+            method: 'POST',
+            body: data,
+            headers: { Accept: 'application/json' },
+          }).then(function(res) {
+            if (res.ok) {
+              form.hidden = true;
+              success.hidden = false;
+            }
+          }).catch(function() {});
+        });
+      })();
+    </script>
+  </Fragment>
+</Layout>
+
+<style>
+  .contact-section {
+    padding: 5rem 1rem;
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .contact-info h2 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 1.25rem;
+  }
+
+  .contact-info > p {
+    color: rgba(255,255,255,0.6);
+    font-size: 0.9rem;
+    line-height: 1.8;
+    margin-bottom: 2rem;
+  }
+
+  .contact-details {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .contact-details li {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.55);
+  }
+
+  .contact-details i {
+    width: 18px;
+    color: var(--accent);
+    font-size: 0.95rem;
+  }
+
+  .contact-details a {
+    color: rgba(255,255,255,0.55);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .contact-details a:hover {
+    color: var(--accent);
+  }
+
+  .workshops-cta {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 4px;
+    padding: 1.75rem;
+  }
+
+  .workshops-cta .label-row {
+    margin-bottom: 0.6rem;
+  }
+
+  .workshops-cta p {
+    color: rgba(255,255,255,0.55);
+    font-size: 0.85rem;
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+
+  /* Form */
+  .form-group {
+    margin-bottom: 1.5rem;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  label {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 0.6rem;
+  }
+
+  input,
+  select,
+  textarea {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+    color: white;
+    font-family: var(--font);
+    font-size: 0.9rem;
+    padding: 0.6rem 0;
+    outline: none;
+    transition: border-color 0.2s;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: rgba(255,255,255,0.2);
+  }
+
+  input:focus,
+  select:focus,
+  textarea:focus {
+    border-bottom-color: var(--accent);
+  }
+
+  select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23ffffff44' d='M6 8L0 0h12z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.5rem center;
+    padding-right: 1.5rem;
+    cursor: pointer;
+  }
+
+  select option {
+    background: #1a1a1a;
+    color: white;
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 120px;
+  }
+
+  .btn--full {
+    width: 100%;
+    justify-content: center;
+    gap: 0.75rem;
+  }
+
+  .form-note {
+    text-align: center;
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.3);
+    margin-top: 1rem;
+  }
+
+  /* Success state */
+  .form-success {
+    text-align: center;
+    padding: 4rem 2rem;
+  }
+
+  .form-success i {
+    font-size: 3rem;
+    color: var(--accent);
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .form-success h3 {
+    font-size: 1.4rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .form-success p {
+    color: rgba(255,255,255,0.5);
+    font-size: 0.9rem;
+  }
+
+  @media (max-width: 900px) {
+    .contact-grid {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+  }
+
+  @media (max-width: 540px) {
+    .form-row {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+  }
+</style>
