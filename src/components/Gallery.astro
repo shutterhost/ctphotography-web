@@ -1,0 +1,90 @@
+---
+interface Image {
+  thumb: string;
+  full: string;
+  alt?: string;
+}
+
+interface Props {
+  images: Image[];
+}
+
+const { images } = Astro.props;
+---
+
+<div class="gallery-grid">
+  {images.map((img, i) => (
+    <a
+      href={img.full}
+      class="gallery-item glightbox"
+      data-gallery="main-gallery"
+      data-description={img.alt ?? ''}
+    >
+      <img
+        src={img.thumb}
+        alt={img.alt ?? ''}
+        loading={i < 6 ? 'eager' : 'lazy'}
+        decoding="async"
+        width="900"
+        height="600"
+      />
+    </a>
+  ))}
+</div>
+
+<style>
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3px;
+  }
+
+  .gallery-item {
+    position: relative;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    display: block;
+    background: #111;
+    cursor: zoom-in;
+  }
+
+  .gallery-item img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease, opacity 0.3s ease;
+    opacity: 0;
+  }
+
+  .gallery-item img.loaded {
+    opacity: 1;
+  }
+
+  .gallery-item:hover img {
+    transform: scale(1.04);
+  }
+
+  @media (max-width: 768px) {
+    .gallery-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 400px) {
+    .gallery-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script is:inline>
+  document.querySelectorAll('.gallery-item img').forEach(img => {
+    if (img.complete) {
+      img.classList.add('loaded');
+    } else {
+      img.addEventListener('load', () => img.classList.add('loaded'));
+    }
+  });
+</script>

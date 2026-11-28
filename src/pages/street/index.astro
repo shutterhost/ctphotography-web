@@ -1,0 +1,96 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Gallery from '../../components/Gallery.astro';
+
+const W = 'https://ctphotography.com.au/wp-content/uploads';
+const jet = (p: string) => `https://i0.wp.com/ctphotography.com.au/wp-content/uploads/${p}?w=900&ssl=1`;
+
+const images = [
+  { thumb: jet('2024/04/AR52928.jpg'), full: `${W}/2024/04/AR52928.jpg`, alt: 'Brisbane Street Photography' },
+  { thumb: jet('2024/04/AR52867.jpg'), full: `${W}/2024/04/AR52867.jpg`, alt: 'Brisbane Street Photography' },
+  { thumb: jet('2024/04/AR53044.jpg'), full: `${W}/2024/04/AR53044.jpg`, alt: 'Street Photography' },
+  { thumb: jet('2024/04/AR53014.jpg'), full: `${W}/2024/04/AR53014.jpg`, alt: 'Street Photography' },
+  { thumb: jet('2024/04/AR53059.jpg'), full: `${W}/2024/04/AR53059.jpg`, alt: 'Street Photography' },
+  { thumb: jet('2024/03/AR51425.jpg'), full: `${W}/2024/03/AR51425.jpg`, alt: 'Brisbane Street Photography' },
+  { thumb: jet('2024/03/AR509743.jpg'), full: `${W}/2024/03/AR509743.jpg`, alt: 'Street Photography' },
+  { thumb: jet('2024/03/L2A0333.jpg'), full: `${W}/2024/03/L2A0333.jpg`, alt: 'Street Photography' },
+  { thumb: jet('2024/03/DSC07542.jpg'), full: `${W}/2024/03/DSC07542.jpg`, alt: 'Street Photography' },
+  { thumb: jet('2024/03/L2A1561.jpg'), full: `${W}/2024/03/L2A1561.jpg`, alt: 'Street Photography' },
+  { thumb: jet('2024/03/AR51413.jpg'), full: `${W}/2024/03/AR51413.jpg`, alt: 'Brisbane Street Photography' },
+  { thumb: jet('2024/03/AR51743.jpg'), full: `${W}/2024/03/AR51743.jpg`, alt: 'Street Photography' },
+  { thumb: jet('2024/03/AR51437-e1768626818472.jpg'), full: `${W}/2024/03/AR51437-e1768626818472.jpg`, alt: 'Street Photography' },
+  { thumb: jet('2024/03/L2A0215-e1768626865797.jpg'), full: `${W}/2024/03/L2A0215-e1768626865797.jpg`, alt: 'Street Photography' },
+  { thumb: jet('2024/03/L2A1631-e1768626691948.jpg'), full: `${W}/2024/03/L2A1631-e1768626691948.jpg`, alt: 'Street Photography' },
+  { thumb: jet('2024/03/AR51410.jpg'), full: `${W}/2024/03/AR51410.jpg`, alt: 'Street Photography' },
+  { thumb: jet('2024/03/L2A1630-e1768626726774.jpg'), full: `${W}/2024/03/L2A1630-e1768626726774.jpg`, alt: 'Street Photography' },
+  { thumb: jet('2024/03/L2A0537.jpg'), full: `${W}/2024/03/L2A0537.jpg`, alt: 'Street Photography' },
+  { thumb: jet('2024/01/CT300759.jpg'), full: `${W}/2024/01/CT300759.jpg`, alt: 'Street Photography' },
+  { thumb: jet('2024/03/L2A1426.jpg'), full: `${W}/2024/03/L2A1426.jpg`, alt: 'Street Photography' },
+  { thumb: jet('2024/03/L2A0239.jpg'), full: `${W}/2024/03/L2A0239.jpg`, alt: 'Street Photography' },
+  { thumb: jet('2024/03/L2A0524.jpg'), full: `${W}/2024/03/L2A0524.jpg`, alt: 'Street Photography' },
+  { thumb: jet('2024/03/AR51907.jpg'), full: `${W}/2024/03/AR51907.jpg`, alt: 'Street Photography' },
+  { thumb: jet('2024/03/L2A1557.jpg'), full: `${W}/2024/03/L2A1557.jpg`, alt: 'Street Photography' },
+  { thumb: jet('2024/03/AR306100.jpg'), full: `${W}/2024/03/AR306100.jpg`, alt: 'Melbourne Street Photography' },
+  { thumb: jet('2024/03/AR308254.jpg'), full: `${W}/2024/03/AR308254.jpg`, alt: 'Street Photography' },
+  { thumb: jet('2024/03/AR308584.jpg'), full: `${W}/2024/03/AR308584.jpg`, alt: 'New York Street Photography' },
+  { thumb: jet('2024/03/AR309967.jpg'), full: `${W}/2024/03/AR309967.jpg`, alt: 'Hong Kong Street Photography' },
+  { thumb: jet('2024/03/AR501246.jpg'), full: `${W}/2024/03/AR501246.jpg`, alt: 'Street Photography' },
+  { thumb: jet('2024/03/AR501282.jpg'), full: `${W}/2024/03/AR501282.jpg`, alt: 'Street Photography' },
+  { thumb: jet('2024/03/AR506276.jpg'), full: `${W}/2024/03/AR506276.jpg`, alt: 'Street Photography' },
+  { thumb: jet('2024/03/AR506388.jpg'), full: `${W}/2024/03/AR506388.jpg`, alt: 'Street Photography' },
+  { thumb: jet('2024/03/AR508628.jpg'), full: `${W}/2024/03/AR508628.jpg`, alt: 'Street Photography' },
+  { thumb: jet('2024/03/CTP01178.jpg'), full: `${W}/2024/03/CTP01178.jpg`, alt: 'Street Photography' },
+  { thumb: jet('2024/03/CT308022.jpg'), full: `${W}/2024/03/CT308022.jpg`, alt: 'Street Photography' },
+  { thumb: jet('2024/03/CR304958-Edit.jpg'), full: `${W}/2024/03/CR304958-Edit.jpg`, alt: 'Street Photography' },
+  { thumb: jet('2024/03/CR304465.jpg'), full: `${W}/2024/03/CR304465.jpg`, alt: 'Street Photography' },
+  { thumb: jet('2024/03/CR303189.jpg'), full: `${W}/2024/03/CR303189.jpg`, alt: 'Street Photography' },
+  { thumb: jet('2024/03/CLT00531.jpg'), full: `${W}/2024/03/CLT00531.jpg`, alt: 'Street Photography' },
+  { thumb: jet('2024/01/AR506127.jpg'), full: `${W}/2024/01/AR506127.jpg`, alt: 'Street Photography' },
+  { thumb: jet('2024/01/DSC03836.jpg'), full: `${W}/2024/01/DSC03836.jpg`, alt: 'Street Photography' },
+  { thumb: jet('2024/01/CT308682.jpg'), full: `${W}/2024/01/CT308682.jpg`, alt: 'Street Photography' },
+  { thumb: jet('2024/01/AR301739.jpg'), full: `${W}/2024/01/AR301739.jpg`, alt: 'Street Photography' },
+];
+---
+
+<Layout
+  title="Street Photography Portfolio | Craig Turnbull Brisbane"
+  description="Craig Turnbull's street photography portfolio – candid human moments from Brisbane, Melbourne, New York, Hong Kong and beyond."
+  ogImage="/images/hero/travel.jpg"
+>
+  <link slot="head" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox@3.3.0/dist/css/glightbox.min.css" />
+
+  <div class="page-hero" style="background-image: url('https://i0.wp.com/ctphotography.com.au/wp-content/uploads/2024/04/AR52928.jpg?w=1600&ssl=1')">
+    <div class="container">
+      <p class="label-row">Portfolio</p>
+      <h1>Street Photography</h1>
+    </div>
+  </div>
+
+  <section class="gallery-section">
+    <div class="container intro">
+      <p>Street photography is about being present and reactive. These images were captured across Brisbane, Melbourne, New York, Hong Kong and other cities around the world.</p>
+    </div>
+    <Gallery images={images} />
+  </section>
+
+  <Fragment slot="scripts">
+    <script is:inline src="https://cdn.jsdelivr.net/npm/glightbox@3.3.0/dist/js/glightbox.min.js"></script>
+    <script is:inline>
+      GLightbox({ selector: '.glightbox', touchNavigation: true, loop: true });
+    </script>
+  </Fragment>
+</Layout>
+
+<style>
+  .gallery-section { padding: 0; }
+  .intro {
+    padding-top: 3rem;
+    padding-bottom: 2.5rem;
+    max-width: 720px;
+  }
+  .intro p {
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.8;
+  }
+</style>

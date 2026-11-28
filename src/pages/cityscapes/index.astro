@@ -1,0 +1,73 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Gallery from '../../components/Gallery.astro';
+
+const W = 'https://ctphotography.com.au/wp-content/uploads';
+const jet = (p: string) => `https://i0.wp.com/ctphotography.com.au/wp-content/uploads/${p}?w=900&ssl=1`;
+
+const images = [
+  { thumb: jet('2024/04/AR52696.jpg'), full: `${W}/2024/04/AR52696.jpg`, alt: 'Cityscape Photography' },
+  { thumb: jet('2024/11/A7C01250.jpg'), full: `${W}/2024/11/A7C01250.jpg`, alt: 'Travel Photographer Japan' },
+  { thumb: jet('2024/11/A7C01672.jpg'), full: `${W}/2024/11/A7C01672.jpg`, alt: 'Cityscape Photography' },
+  { thumb: jet('2024/11/A7C01574.jpg'), full: `${W}/2024/11/A7C01574.jpg`, alt: 'Cityscape Photography' },
+  { thumb: jet('2024/11/A7C09675-Enhanced-NR.jpg'), full: `${W}/2024/11/A7C09675-Enhanced-NR.jpg`, alt: 'Cityscape Photography' },
+  { thumb: jet('2024/03/AR51766-2.jpg'), full: `${W}/2024/03/AR51766-2.jpg`, alt: 'Melbourne Cityscape' },
+  { thumb: jet('2024/03/L2A1542-Enhanced-NR.jpg'), full: `${W}/2024/03/L2A1542-Enhanced-NR.jpg`, alt: 'Cityscape Photography' },
+  { thumb: jet('2024/03/AR51809-Enhanced-NR.jpg'), full: `${W}/2024/03/AR51809-Enhanced-NR.jpg`, alt: 'Cityscape Photography' },
+  { thumb: jet('2024/03/L2A0517.jpg'), full: `${W}/2024/03/L2A0517.jpg`, alt: 'New York Cityscape' },
+  { thumb: jet('2024/03/L2A1238.jpg'), full: `${W}/2024/03/L2A1238.jpg`, alt: 'Cityscape Photography' },
+  { thumb: jet('2024/03/L2A1482.jpg'), full: `${W}/2024/03/L2A1482.jpg`, alt: 'Cityscape Photography' },
+  { thumb: jet('2024/03/AR504191.jpg'), full: `${W}/2024/03/AR504191.jpg`, alt: 'Brisbane Cityscape' },
+  { thumb: jet('2024/03/L2A1423.jpg'), full: `${W}/2024/03/L2A1423.jpg`, alt: 'Cityscape Photography' },
+  { thumb: jet('2024/03/L2A1501.jpg'), full: `${W}/2024/03/L2A1501.jpg`, alt: 'Cityscape Photography' },
+  { thumb: jet('2024/03/L2A1273.jpg'), full: `${W}/2024/03/L2A1273.jpg`, alt: 'Cityscape Photography' },
+  { thumb: jet('2024/01/CR306395-Edit-1.jpg'), full: `${W}/2024/01/CR306395-Edit-1.jpg`, alt: 'Brisbane Cityscape' },
+  { thumb: jet('2024/01/CT5D1080-Edit-Edit.jpg'), full: `${W}/2024/01/CT5D1080-Edit-Edit.jpg`, alt: 'Cityscape Photography' },
+  { thumb: jet('2024/01/CT5D5081.jpg'), full: `${W}/2024/01/CT5D5081.jpg`, alt: 'Cityscape Photography' },
+  { thumb: jet('2024/01/CT5D4624.jpg'), full: `${W}/2024/01/CT5D4624.jpg`, alt: 'Cityscape Photography' },
+  { thumb: jet('2024/01/CT5D5492-Edit.jpg'), full: `${W}/2024/01/CT5D5492-Edit.jpg`, alt: 'Cityscape Photography' },
+  { thumb: jet('2024/01/AR302899.jpg'), full: `${W}/2024/01/AR302899.jpg`, alt: 'Cityscape Photography' },
+];
+---
+
+<Layout
+  title="Brisbane Cityscape Photography Portfolio | Craig Turnbull"
+  description="Craig Turnbull's cityscape photography portfolio – Brisbane, Melbourne, New York and beyond."
+>
+  <link slot="head" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox@3.3.0/dist/css/glightbox.min.css" />
+
+  <div class="page-hero" style="background-image: url('https://i0.wp.com/ctphotography.com.au/wp-content/uploads/2024/03/AR504191.jpg?w=1600&ssl=1')">
+    <div class="container">
+      <p class="label-row">Portfolio</p>
+      <h1>Cityscapes</h1>
+    </div>
+  </div>
+
+  <section class="gallery-section">
+    <div class="container intro">
+      <p>Cities after dark, golden-hour skylines and long-exposure night photography. From Brisbane's South Bank to New York City and Melbourne's Yarra River.</p>
+    </div>
+    <Gallery images={images} />
+  </section>
+
+  <Fragment slot="scripts">
+    <script is:inline src="https://cdn.jsdelivr.net/npm/glightbox@3.3.0/dist/js/glightbox.min.js"></script>
+    <script is:inline>
+      GLightbox({ selector: '.glightbox', touchNavigation: true, loop: true });
+    </script>
+  </Fragment>
+</Layout>
+
+<style>
+  .gallery-section { padding: 0; }
+  .intro {
+    padding-top: 3rem;
+    padding-bottom: 2.5rem;
+    max-width: 720px;
+  }
+  .intro p {
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.8;
+  }
+</style>

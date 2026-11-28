@@ -1,0 +1,275 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const W = 'https://ctphotography.com.au/wp-content/uploads';
+const jet = (p: string) => `https://i0.wp.com/ctphotography.com.au/wp-content/uploads/${p}?w=600&ssl=1`;
+
+type GearItem = {
+  name: string;
+  tagline: string;
+  image: string;
+  specs: string[];
+  link: string;
+};
+
+const sections: { title: string; items: GearItem[] }[] = [
+  {
+    title: 'Camera Bodies',
+    items: [
+      {
+        name: 'Sony α1 II',
+        tagline: 'The ultimate creative tool',
+        image: jet('2026/05/a1II.jpg'),
+        specs: ['50.1MP full-frame stacked CMOS', '30fps high-speed burst', '8K RAW video'],
+        link: 'https://www.sony.com.au/en/imaging/products/cameras/ilce-1m2',
+      },
+      {
+        name: 'Sony α7R VI',
+        tagline: 'Uncompromising resolution',
+        image: jet('2026/05/a7rVI.jpg'),
+        specs: ['61MP full-frame BSI CMOS', 'Exmor R sensor', 'Up to 8K video recording'],
+        link: 'https://www.sony.com.au/en/imaging/products/cameras/ilce-7rm6',
+      },
+      {
+        name: 'Sony α7C II',
+        tagline: 'Full-frame, travel compact',
+        image: jet('2026/05/a7cII.jpg'),
+        specs: ['33MP full-frame BSI sensor', 'AI-based autofocus', 'Compact, lightweight body'],
+        link: 'https://www.sony.com.au/en/imaging/products/cameras/ilce-7cm2',
+      },
+      {
+        name: 'Sony ZV-E10',
+        tagline: 'APS-C vlogging powerhouse',
+        image: jet('2026/07/zv-e10.jpg'),
+        specs: ['24.2MP APS-C sensor', 'Flip-out touchscreen', 'Directional 3-capsule microphone'],
+        link: 'https://www.sony.com.au/en/imaging/products/cameras/zv-e10',
+      },
+    ],
+  },
+  {
+    title: 'Lenses',
+    items: [
+      {
+        name: 'FE 400mm F4.5 G Master',
+        tagline: 'Reach anything, sharply',
+        image: jet('2026/05/400mm.jpg'),
+        specs: ['400mm telephoto prime', 'F4.5 aperture', 'XD (extreme dynamic) linear motor'],
+        link: 'https://www.sony.com.au/en/imaging/products/lenses/sel400f45gm',
+      },
+      {
+        name: 'FE 28-70mm F2 G Master',
+        tagline: 'The versatile F2 zoom',
+        image: jet('2026/05/28-70.jpg'),
+        specs: ['28–70mm standard zoom', 'Constant F2 aperture', 'XD linear motor AF'],
+        link: 'https://www.sony.com.au/en/imaging/products/lenses/sel2870gm',
+      },
+      {
+        name: 'FE 85mm F1.4 G Master II',
+        tagline: 'Portrait perfection',
+        image: jet('2026/06/85gm.jpg'),
+        specs: ['85mm portrait prime', 'F1.4 max aperture', 'XD linear AF motor'],
+        link: 'https://www.sony.com.au/en/imaging/products/lenses/sel85f14gm2',
+      },
+      {
+        name: 'FE 50mm F1.2 G Master',
+        tagline: 'The definitive 50',
+        image: jet('2026/05/50gm.jpg'),
+        specs: ['50mm standard prime', 'F1.2 max aperture', 'XD linear motor x4'],
+        link: 'https://www.sony.com.au/en/imaging/products/lenses/sel50f12gm',
+      },
+      {
+        name: 'FE 20mm F1.8 G',
+        tagline: 'Ultra-wide, ultra-fast',
+        image: jet('2026/05/20gm.jpg'),
+        specs: ['20mm ultra-wide prime', 'F1.8 max aperture', 'Linear AF motor'],
+        link: 'https://www.sony.com.au/en/imaging/products/lenses/sel20f18g',
+      },
+    ],
+  },
+  {
+    title: 'Accessories',
+    items: [
+      {
+        name: 'Sony ECM-M1',
+        tagline: 'Compact multi-interface microphone',
+        image: jet('2026/05/ecm.jpg'),
+        specs: ['8-capsule array design', 'Directional / wide-angle modes', 'Digital audio via Multi Interface Shoe'],
+        link: 'https://www.sony.com.au/en/microphones/products/ecm-m1',
+      },
+    ],
+  },
+];
+---
+
+<Layout
+  title="Craig Turnbull's Camera Gear | Sony Equipment List"
+  description="The Sony cameras, lenses and accessories Craig Turnbull uses for travel, street and event photography."
+>
+  <div class="page-hero" style="background-image: url('/images/hero/workshops.jpg')">
+    <div class="container">
+      <p class="label-row">About</p>
+      <h1>My Gear</h1>
+    </div>
+  </div>
+
+  <section class="gear-intro container">
+    <p>Craig shoots exclusively on Sony mirrorless cameras and G Master glass. Here's what's currently in the bag.</p>
+  </section>
+
+  {sections.map(section => (
+    <section class="gear-section container">
+      <h2 class="section-heading">{section.title}</h2>
+      <div class="gear-grid">
+        {section.items.map(item => (
+          <a href={item.link} class="gear-card" target="_blank" rel="noopener noreferrer">
+            <div class="gear-img">
+              <img src={item.image} alt={item.name} width="600" height="400" loading="lazy" decoding="async" />
+            </div>
+            <div class="gear-info">
+              <p class="gear-tagline">{item.tagline}</p>
+              <h3>{item.name}</h3>
+              <ul>
+                {item.specs.map(s => <li>{s}</li>)}
+              </ul>
+              <span class="gear-link">
+                View on Sony <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+              </span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+  ))}
+</Layout>
+
+<style>
+  .gear-intro {
+    padding: 3.5rem 1rem 0;
+    max-width: 720px;
+  }
+
+  .gear-intro p {
+    color: rgba(255,255,255,0.6);
+    font-size: 0.95rem;
+    line-height: 1.8;
+  }
+
+  .gear-section {
+    padding: 3.5rem 1rem;
+  }
+
+  .section-heading {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 2rem;
+  }
+
+  .gear-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .gear-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 4px;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .gear-card:hover {
+    border-color: rgba(201,160,96,0.4);
+    transform: translateY(-2px);
+  }
+
+  .gear-img {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: rgba(255,255,255,0.05);
+  }
+
+  .gear-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 1.5rem;
+    transition: transform 0.4s ease;
+  }
+
+  .gear-card:hover .gear-img img {
+    transform: scale(1.04);
+  }
+
+  .gear-info {
+    padding: 1.25rem 1.25rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .gear-tagline {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.4rem;
+  }
+
+  .gear-info h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.9rem;
+  }
+
+  .gear-info ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 auto;
+  }
+
+  .gear-info li {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.5);
+    padding: 0.2rem 0;
+    padding-left: 1rem;
+    position: relative;
+  }
+
+  .gear-info li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 0.6rem;
+  }
+
+  .gear-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 1.25rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+    transition: color 0.2s;
+  }
+
+  .gear-card:hover .gear-link {
+    color: var(--accent);
+  }
+
+  .gear-link i {
+    font-size: 0.65em;
+  }
+</style>

@@ -1,0 +1,155 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Gallery from '../../components/Gallery.astro';
+
+const W = 'https://ctphotography.com.au/wp-content/uploads';
+const jet = (p: string) => `https://i0.wp.com/ctphotography.com.au/wp-content/uploads/${p}?w=900&ssl=1`;
+
+const galleryImages = [
+  { thumb: jet('2024/11/4T3A5720.jpg'), full: `${W}/2024/11/4T3A5720.jpg`, alt: 'Photography Workshop Brisbane' },
+  { thumb: jet('2024/11/4T3A5775.jpg'), full: `${W}/2024/11/4T3A5775.jpg`, alt: 'Photography Workshop Brisbane' },
+  { thumb: jet('2024/11/4T3A5799.jpg'), full: `${W}/2024/11/4T3A5799.jpg`, alt: 'Photography Workshop' },
+  { thumb: jet('2024/11/4T3A5842.jpg'), full: `${W}/2024/11/4T3A5842.jpg`, alt: 'Photography Workshop' },
+  { thumb: jet('2024/11/4T3A5859.jpg'), full: `${W}/2024/11/4T3A5859.jpg`, alt: 'Photography Workshop' },
+  { thumb: jet('2024/11/4T3A5903.jpg'), full: `${W}/2024/11/4T3A5903.jpg`, alt: 'Photography Workshop' },
+  { thumb: jet('2024/11/4T3A5970.jpg'), full: `${W}/2024/11/4T3A5970.jpg`, alt: 'Photography Workshop' },
+  { thumb: jet('2024/11/4T3A5991.jpg'), full: `${W}/2024/11/4T3A5991.jpg`, alt: 'Photography Workshop Brisbane' },
+  { thumb: jet('2024/11/4T3A6007.jpg'), full: `${W}/2024/11/4T3A6007.jpg`, alt: 'Photography Workshop' },
+  { thumb: jet('2024/11/4T3A6025.jpg'), full: `${W}/2024/11/4T3A6025.jpg`, alt: 'Photography Workshop' },
+  { thumb: jet('2024/01/AR304099.jpg'), full: `${W}/2024/01/AR304099.jpg`, alt: 'Photography Workshop' },
+  { thumb: jet('2024/01/AR304120.jpg'), full: `${W}/2024/01/AR304120.jpg`, alt: 'Photography Workshop' },
+  { thumb: jet('2024/01/AR304135.jpg'), full: `${W}/2024/01/AR304135.jpg`, alt: 'Photography Workshop' },
+  { thumb: jet('2024/01/AR304174.jpg'), full: `${W}/2024/01/AR304174.jpg`, alt: 'Photography Workshop' },
+  { thumb: jet('2024/01/AR304254.jpg'), full: `${W}/2024/01/AR304254.jpg`, alt: 'Photography Workshop' },
+  { thumb: jet('2024/01/AR304278.jpeg'), full: `${W}/2024/01/AR304278.jpeg`, alt: 'Photography Workshop' },
+  { thumb: jet('2024/01/AR304313.jpg'), full: `${W}/2024/01/AR304313.jpg`, alt: 'Photography Workshop' },
+  { thumb: jet('2024/01/AR304362.jpg'), full: `${W}/2024/01/AR304362.jpg`, alt: 'Photography Workshop' },
+];
+
+const workshopTypes = [
+  {
+    icon: 'fa-camera',
+    title: 'Beginner Workshops',
+    desc: 'Get off full-auto and start creating intentional images. Covers exposure triangle, composition and camera settings in a hands-on outdoor session.',
+  },
+  {
+    icon: 'fa-moon',
+    title: 'Long Exposure & Night',
+    desc: 'Learn to create silky waterfalls, light trails and star trails. Includes location scouting, camera settings and post-processing.',
+  },
+  {
+    icon: 'fa-person-walking',
+    title: 'Street Photography',
+    desc: 'Shoot confidently in public spaces, build visual awareness and develop a personal street photography style.',
+  },
+  {
+    icon: 'fa-globe',
+    title: 'Travel Photography Tours',
+    desc: 'Join Craig on small-group travel photography tours. Destinations announced throughout the year — Japan, Vietnam, Europe and more.',
+  },
+];
+---
+
+<Layout
+  title="Photography Workshops Brisbane | Craig Turnbull"
+  description="Hands-on photography workshops in Brisbane and beyond with Sony Advocate Craig Turnbull. Beginners, street, long exposure, and travel photography tours."
+  ogImage="/images/hero/workshops.jpg"
+>
+  <link slot="head" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox@3.3.0/dist/css/glightbox.min.css" />
+
+  <div class="page-hero" style="background-image: url('/images/hero/workshops.jpg')">
+    <div class="container">
+      <p class="label-row">Learn · Explore · Create</p>
+      <h1>Photography Workshops &amp; Tours</h1>
+    </div>
+  </div>
+
+  <section class="workshop-intro container">
+    <div class="intro-text">
+      <p>Craig runs hands-on photography workshops across Brisbane and interstate, as well as small-group international photography tours. Whether you're just starting out or looking to level up your creativity, there's a workshop for you.</p>
+      <a href="https://biohost.link/cturnbull" class="btn" target="_blank" rel="noopener noreferrer">
+        <i class="fa-solid fa-calendar-days" aria-hidden="true"></i>
+        View Upcoming Workshops
+      </a>
+    </div>
+  </section>
+
+  <section class="workshop-types container">
+    <div class="types-grid">
+      {workshopTypes.map(wt => (
+        <div class="type-card">
+          <i class={`fa-solid ${wt.icon}`} aria-hidden="true"></i>
+          <h3>{wt.title}</h3>
+          <p>{wt.desc}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="gallery-section">
+    <div class="container section-label">
+      <p class="label-row">From Past Workshops</p>
+    </div>
+    <Gallery images={galleryImages} />
+  </section>
+
+  <Fragment slot="scripts">
+    <script is:inline src="https://cdn.jsdelivr.net/npm/glightbox@3.3.0/dist/js/glightbox.min.js"></script>
+    <script is:inline>
+      GLightbox({ selector: '.glightbox', touchNavigation: true, loop: true });
+    </script>
+  </Fragment>
+</Layout>
+
+<style>
+  .workshop-intro {
+    padding: 4rem 1rem 2rem;
+    max-width: 720px;
+  }
+
+  .intro-text p {
+    color: rgba(255,255,255,0.65);
+    font-size: 0.95rem;
+    line-height: 1.8;
+    margin-bottom: 2rem;
+  }
+
+  .workshop-types {
+    padding: 2rem 1rem 4rem;
+  }
+
+  .types-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .type-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 4px;
+    padding: 2rem 1.5rem;
+  }
+
+  .type-card i {
+    font-size: 1.5rem;
+    color: var(--accent);
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .type-card h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+  }
+
+  .type-card p {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.7;
+  }
+
+  .gallery-section { padding: 0; }
+  .section-label { padding-top: 1rem; padding-bottom: 1.5rem; }
+</style>
